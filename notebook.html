@@ -39,6 +39,13 @@
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "まなびチーム", "item": "https://is-inn.github.io/manabi-lp/" }, { "@type": "ListItem", "position": 2, "name": "読みもの", "item": "https://is-inn.github.io/manabi-lp/articles.html" }, { "@type": "ListItem", "position": 3, "name": "勉強の記録ノートの書き方", "item": "https://is-inn.github.io/manabi-lp/notebook.html" } ] }
 </script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+  { "@type": "Question", "name": "勉強の記録ノートには何を書けばいいですか？", "acceptedAnswer": { "@type": "Answer", "text": "書く欄を先に決めておくと迷いません。おすすめは「日付・教科・時間・どこまでやったか」の4つだけです。気づいたことがあればひとこと足すくらいで十分で、色ペンやイラストは余裕がある日のおまけと考えましょう。" } },
+  { "@type": "Question", "name": "記録ノートは毎日1ページ埋めないといけませんか？", "acceptedAnswer": { "@type": "Answer", "text": "いいえ。ノートの役目はページを埋めることではなく、やったことを残すことです。1日1行で十分だと決めておけば、短い日でも「記録できた日」になり、行が並んでいくことが続ける力になります。" } },
+  { "@type": "Question", "name": "ノートを書く時間がない日は、まなびチームでどう記録できますか？", "acceptedAnswer": { "@type": "Answer", "text": "タイマーで計って止めると記録に残り、教科とページ、ひとことメモも残せます。連続日数や合計時間、先週のふりかえりで積み上げた分も見返せます。アカウント登録は不要で、無料・広告なしです。" } }
+] }
+</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -103,6 +110,11 @@ a.btn:focus-visible,a.brand:focus-visible,.article a:focus-visible{outline:3px s
 footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 .crumbs{font-size:.82rem;color:var(--muted);margin-bottom:10px}.crumbs a{color:var(--accent-ink);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.faq{margin-top:44px}
+.faq h2{font-size:clamp(1.3rem,3.2vw,1.6rem)}
+.faq dl{margin:.6em 0 0}
+.faq dt{font-family:var(--display);font-weight:700;color:var(--accent-ink);margin-top:20px}
+.faq dd{margin:.4em 0 0}
 </style>
 </head>
 <body>
@@ -152,6 +164,18 @@ footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--mute
       </ol>
       <p>記録ノートは、きれいさより続くことが大切です。ノートでもアプリでも、自分が続けやすい形で、今日の1行から始めてみましょう。</p>
     </div>
+
+    <section class="faq">
+      <h2>よくある質問</h2>
+      <dl>
+        <dt>勉強の記録ノートには何を書けばいいですか？</dt>
+        <dd>書く欄を先に決めておくと迷いません。おすすめは「日付・教科・時間・どこまでやったか」の4つだけです。気づいたことがあればひとこと足すくらいで十分で、色ペンやイラストは余裕がある日のおまけと考えましょう。</dd>
+        <dt>記録ノートは毎日1ページ埋めないといけませんか？</dt>
+        <dd>いいえ。ノートの役目はページを埋めることではなく、やったことを残すことです。1日1行で十分だと決めておけば、短い日でも「記録できた日」になり、行が並んでいくことが続ける力になります。</dd>
+        <dt>ノートを書く時間がない日は、まなびチームでどう記録できますか？</dt>
+        <dd>タイマーで計って止めると記録に残り、教科とページ、ひとことメモも残せます。連続日数や合計時間、先週のふりかえりで積み上げた分も見返せます。アカウント登録は不要で、無料・広告なしです。</dd>
+      </dl>
+    </section>
 
     <p class="related">あわせて読みたい：<a href="plan.html">中学生の勉強計画の立て方</a><br>あわせて読みたい：<a href="habitfail.html">勉強の習慣化ができない理由と立て直し方</a><br>あわせて読みたい：<a href="studytime.html">勉強時間は記録するべき？</a><br>ほかの読みもの：<a href="articles.html">記事の一覧を見る</a></p>
 

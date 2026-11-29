@@ -39,6 +39,13 @@
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "まなびチーム", "item": "https://is-inn.github.io/manabi-lp/" }, { "@type": "ListItem", "position": 2, "name": "読みもの", "item": "https://is-inn.github.io/manabi-lp/articles.html" }, { "@type": "ListItem", "position": 3, "name": "中学生の勉強計画の立て方", "item": "https://is-inn.github.io/manabi-lp/plan.html" } ] }
 </script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+  { "@type": "Question", "name": "中学生の勉強計画はどう立てればいいですか？", "acceptedAnswer": { "@type": "Answer", "text": "1日にやることを1つだけに決めるのがおすすめです。「月曜は数学の問題集1ページ」のように、1つ終わって余裕があればほかもやる、という形にすると、1つ遅れても全部が崩れません。計画は自分を追いこむためでなく、迷わず始めるためのものです。" } },
+  { "@type": "Question", "name": "計画どおりに進まない日が続くとやめてしまいます。どうすれば続きますか？", "acceptedAnswer": { "@type": "Answer", "text": "計画は最初から完ぺきに作らず、毎週少しずつ直していくものと考えましょう。週末に1週間の記録を見返して、「水曜は部活で疲れるから量を減らす」のように来週の計画を直すと、続けやすい形に近づいていきます。" } },
+  { "@type": "Question", "name": "まなびチームは勉強計画を続けるのにどう使えますか？", "acceptedAnswer": { "@type": "Answer", "text": "その日の1つが終わったらタイマーで計って止めると記録に残り、教科とページ、ひとことメモも残せます。先週のふりかえりで勉強した日数や時間、いちばん長かった教科を見返せるので、来週の計画を直すのに役立ちます。アカウント登録は不要で、無料・広告なしです。" } }
+] }
+</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -103,6 +110,11 @@ a.btn:focus-visible,a.brand:focus-visible,.article a:focus-visible{outline:3px s
 footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 .crumbs{font-size:.82rem;color:var(--muted);margin-bottom:10px}.crumbs a{color:var(--accent-ink);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.faq{margin-top:44px}
+.faq h2{font-size:clamp(1.3rem,3.2vw,1.6rem)}
+.faq dl{margin:.6em 0 0}
+.faq dt{font-family:var(--display);font-weight:700;color:var(--accent-ink);margin-top:20px}
+.faq dd{margin:.4em 0 0}
 </style>
 </head>
 <body>
@@ -152,6 +164,18 @@ footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--mute
       </ol>
       <p>中学生の勉強計画は、立てる時間より、続ける時間のほうが大切です。まずは明日やることを1つだけ決めてみましょう。</p>
     </div>
+
+    <section class="faq">
+      <h2>よくある質問</h2>
+      <dl>
+        <dt>中学生の勉強計画はどう立てればいいですか？</dt>
+        <dd>1日にやることを1つだけに決めるのがおすすめです。「月曜は数学の問題集1ページ」のように、1つ終わって余裕があればほかもやる、という形にすると、1つ遅れても全部が崩れません。計画は自分を追いこむためでなく、迷わず始めるためのものです。</dd>
+        <dt>計画どおりに進まない日が続くとやめてしまいます。どうすれば続きますか？</dt>
+        <dd>計画は最初から完ぺきに作らず、毎週少しずつ直していくものと考えましょう。週末に1週間の記録を見返して、「水曜は部活で疲れるから量を減らす」のように来週の計画を直すと、続けやすい形に近づいていきます。</dd>
+        <dt>まなびチームは勉強計画を続けるのにどう使えますか？</dt>
+        <dd>その日の1つが終わったらタイマーで計って止めると記録に残り、教科とページ、ひとことメモも残せます。先週のふりかえりで勉強した日数や時間、いちばん長かった教科を見返せるので、来週の計画を直すのに役立ちます。アカウント登録は不要で、無料・広告なしです。</dd>
+      </dl>
+    </section>
 
     <p class="related">あわせて読みたい：<a href="habitfail.html">勉強の習慣化ができない理由と立て直し方</a><br>あわせて読みたい：<a href="studytime.html">勉強時間は記録するべき？</a><br>あわせて読みたい：<a href="timer.html">タイマーで勉強時間を記録するコツ</a><br>あわせて読みたい：<a href="notebook.html">勉強の記録ノートの書き方</a><br>ほかの読みもの：<a href="articles.html">記事の一覧を見る</a></p>
 
