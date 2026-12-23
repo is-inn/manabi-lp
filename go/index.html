@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>まなびチームをダウンロード｜まなびチーム</title>
+<meta name="description" content="まなびチーム（無料・広告なし・登録なしで使える勉強記録アプリ）のダウンロードページです。">
+<meta name="theme-color" content="#4f9cf9">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+  :root { color-scheme: light dark; --bg:#f5f8ff; --card:#fff; --ink:#1f2937; --sub:#4b5563; --blue:#2f6fd6; --green:#137a3f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f172a; --card:#1e293b; --ink:#f1f5f9; --sub:#cbd5e1; --blue:#3b7be0; --green:#1a8a4a; } }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif; display:flex; align-items:center; justify-content:center; padding:24px 16px; }
+  main { width:100%; max-width:420px; background:var(--card); border-radius:20px; padding:28px 22px; text-align:center; box-shadow:0 4px 24px rgba(0,0,0,.08); }
+  img.icon { width:84px; height:84px; border-radius:20px; }
+  h1 { font-size:22px; margin:14px 0 6px; }
+  p { margin:0 0 20px; color:var(--sub); line-height:1.6; font-size:15px; }
+  a.btn { display:block; min-height:52px; line-height:52px; border-radius:14px; color:#fff; font-weight:700; font-size:17px; text-decoration:none; margin:0 0 12px; }
+  a.btn:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  a.ios { background:var(--blue); }
+  a.android { background:var(--green); }
+  .mine { box-shadow:0 0 0 3px rgba(47,111,214,.25); }
+  .small { font-size:13px; margin:16px 0 0; }
+  .small a { color:var(--sub); }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="../apple-touch-icon.png" alt="">
+  <h1>まなびチーム</h1>
+  <p>勉強した時間を記録して、<br>続いた日が見えるアプリ。<br>無料・広告なし・登録なしで使えます。</p>
+  <a class="btn ios" id="go-ios" href="https://apps.apple.com/jp/app/id6825277216?pt=129406874&amp;ct=sns-none&amp;mt=8">iPhone（App Store）</a>
+  <a class="btn android" id="go-android" href="https://play.google.com/store/apps/details?id=com.manabiteam.app&amp;referrer=utm_source%3Dsns-none">Android（Google Play）</a>
+  <p class="small"><a href="../">まなびチームについて詳しく見る</a></p>
+</main>
+<script>
+/*
+ * SNS → ダウンロードの計測入口（2026-12-23 #掲示板 結論C・判定日 2027-01-06）
+ * - Instagram などのプロフィールのリンクは、ここ（/manabi-lp/go/）に固定する
+ * - 印（いまの投稿の印）は下の MARK を担当が書き換える。形は「月日-a/b/c」（例 1224-a）
+ *   ?m=1224-b を付けて開けば、その印が優先される（試しや別の入口用）
+ * - iOS は ct=sns-<印>、Android は referrer の utm_source=sns-<印>
+ * - GA4 にはボタンを押したときに go_store_click（store=ios|android, mark=sns-<印>）を送る
+ */
+(function () {
+  'use strict';
+  var MARK = '1224-a';
+
+  function clean(v) { return String(v || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 16); }
+  var q = clean(new URLSearchParams(location.search).get('m'));
+  var mark = 'sns-' + (q || clean(MARK) || 'none');
+
+  var ios = document.getElementById('go-ios');
+  var and = document.getElementById('go-android');
+  var u = new URL(ios.href); u.searchParams.set('ct', mark); ios.href = u.href;
+  var g = new URL(and.href); g.searchParams.set('referrer', 'utm_source=' + mark); and.href = g.href;
+
+  // 端末に合うボタンを目立たせる（どちらも押せる）
+  var ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/i.test(ua)) ios.classList.add('mine');
+  else if (/Android/i.test(ua)) and.classList.add('mine');
+
+  // GA4 は本番（is-inn.github.io/manabi-lp/）のときだけ読む
+  var isProduction = location.protocol === 'https:' && location.hostname === 'is-inn.github.io' && location.pathname.indexOf('/manabi-lp/') === 0;
+  if (isProduction) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', 'G-CDXJZW2D8F');
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CDXJZW2D8F';
+    document.head.appendChild(s);
+  }
+
+  function track(store, a) {
+    a.addEventListener('click', function (e) {
+      if (!isProduction || typeof window.gtag !== 'function') return;
+      var href = a.href, done = false;
+      var go = function () { if (!done) { done = true; location.href = href; } };
+      e.preventDefault();
+      window.gtag('event', 'go_store_click', { store: store, mark: mark, transport_type: 'beacon', event_callback: go });
+      setTimeout(go, 600);
+    });
+  }
+  track('ios', ios);
+  track('android', and);
+})();
+</script>
+</body>
+</html>
