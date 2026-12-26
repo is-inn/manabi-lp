@@ -343,3 +343,12 @@ a.btn.ghost:hover, button.btn.ghost:hover { background: var(--soft); border-colo
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .article-card > a:hover { transform: none; }
 }
+/* season-pick: 年末年始だけ一覧上部に季節記事を再掲（1月中旬以降に削除・元の並びは不変） */
+.season-pick { margin: 0 0 28px; padding: 18px 20px; background: var(--soft); border: 1px solid var(--line); border-left: 5px solid var(--brand-blue); border-radius: 4px 4px 14px 14px; }
+.season-pick .eyebrow { display: inline-block; color: var(--accent-ink); font-family: var(--display); font-weight: 900; font-size: .78rem; letter-spacing: .08em; }
+.season-pick h2 { margin: 6px 0 4px; font-size: 1.05rem; line-height: 1.6; color: var(--ink); }
+.season-pick > p { margin: 0 0 12px; color: var(--muted); font-size: .85rem; line-height: 1.8; }
+.season-pick ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.season-pick li { margin: 0; }
+.season-pick a { display: block; padding: 10px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; color: var(--accent-ink); font-weight: 700; font-size: .9rem; line-height: 1.7; text-decoration: none; }
+.season-pick a:hover { border-color: var(--accent-ink); }
