@@ -102,6 +102,27 @@
   }
   carryAttribution();
 
+  // Web版入口 app/ へのクリックを go_app_click で計測（本番のみ・戻せる・app/本体は非改変）
+  function bindAppClickTracking() {
+    if (!isProduction || typeof window.gtag !== 'function') return;
+    document.querySelectorAll('a[href]').forEach(function (anchor) {
+      var href = anchor.getAttribute('href');
+      if (!href) return;
+      var target;
+      try { target = new URL(href, location.href); } catch (error) { return; }
+      if (target.origin !== location.origin) return;
+      if (!/\/manabi-lp\/app\/?$/.test(target.pathname)) return;
+      anchor.addEventListener('click', function () {
+        window.gtag('event', 'go_app_click', {
+          page_path: location.pathname,
+          link_text: (anchor.textContent || '').trim().slice(0, 40),
+          transport_type: 'beacon'
+        });
+      });
+    });
+  }
+  bindAppClickTracking();
+
   var search = document.querySelector('[data-article-search]');
   var cards = Array.prototype.slice.call(document.querySelectorAll('[data-article-card]'));
   var filters = Array.prototype.slice.call(document.querySelectorAll('[data-category]'));
